@@ -28,57 +28,68 @@ const blogPosts = [
 
 const BlogPreview = () => {
   return (
-    <section className="section-padding bg-muted/50">
+    <section className="section-padding bg-muted/30">
       <div className="container-narrow mx-auto">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+            <span className="text-sm font-bold text-primary tracking-wider uppercase bg-primary/10 px-3 py-1 rounded-full mb-3 inline-block">
+                Blog
+            </span>
+          <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6 tracking-tight">
             Artigos e Informativos
           </h2>
-          <p className="text-muted-foreground text-lg">
-            Dicas e informações para cuidar melhor do seu pet.
+          <p className="text-muted-foreground text-xl leading-relaxed">
+            Mantenha-se informado com dicas de saúde, curiosidades e novidades para cuidar melhor do seu pet.
           </p>
         </div>
 
         {/* Blog Cards */}
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8 mb-10">
+        <div className="grid md:grid-cols-3 gap-8 md:gap-10 mb-16">
           {blogPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-background rounded-xl border border-border overflow-hidden group hover:shadow-sm hover:border-primary/30 transition-all duration-300"
+              className="bg-background rounded-3xl border border-border/50 overflow-hidden group hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-2 transition-all duration-300 flex flex-col h-full"
             >
               {/* Image Placeholder */}
-              <div className="aspect-video bg-muted flex items-center justify-center text-muted-foreground">
-                <FileText className="w-10 h-10" />
+              <div className="aspect-[16/10] bg-muted/50 relative overflow-hidden">
+                <div className="absolute inset-0 bg-primary/10 group-hover:bg-primary/5 transition-colors duration-500"></div>
+                <div className="flex items-center justify-center h-full text-muted-foreground/50 group-hover:scale-105 transition-transform duration-700">
+                    <FileText className="w-12 h-12" />
+                </div>
+                {/* Category Badge overlay */}
+                <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 bg-background/90 backdrop-blur-sm text-primary text-xs font-bold rounded-lg shadow-sm">
+                        {post.category}
+                    </span>
+                </div>
               </div>
 
               {/* Content */}
-              <div className="p-6">
-                <div className="flex items-center gap-4 mb-3 text-xs text-muted-foreground">
-                  <span className="px-2 py-1 bg-primary/10 text-primary rounded font-medium">
-                    {post.category}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3 h-3" />
+              <div className="p-8 flex flex-col flex-grow">
+                <div className="flex items-center gap-2 mb-4 text-xs font-medium text-muted-foreground">
+                  <span className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md">
+                    <Calendar className="w-3.5 h-3.5" />
                     {post.date}
                   </span>
                 </div>
 
-                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
-                  {post.title}
+                <h3 className="font-bold text-xl text-foreground mb-3 group-hover:text-primary transition-colors line-clamp-2 leading-tight">
+                  <Link to="/blog">{post.title}</Link>
                 </h3>
 
-                <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+                <p className="text-muted-foreground mb-6 line-clamp-3 leading-relaxed flex-grow">
                   {post.excerpt}
                 </p>
 
-                <Link
-                  to="/blog"
-                  className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:gap-2 transition-all"
-                >
-                  Ler mais
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
+                <div className="pt-4 mt-auto border-t border-border/50">
+                    <Link
+                    to="/blog"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:gap-3 transition-all"
+                    >
+                    Ler artigo completo
+                    <ArrowRight className="w-4 h-4" />
+                    </Link>
+                </div>
               </div>
             </article>
           ))}
@@ -86,9 +97,9 @@ const BlogPreview = () => {
 
         {/* CTA */}
         <div className="text-center">
-          <Button variant="outline" size="lg" asChild>
+          <Button variant="outline" size="lg" className="rounded-full h-14 px-8 border-border hover:bg-white hover:border-primary/30 hover:text-primary shadow-sm hover:translate-y-[-2px] transition-all" asChild>
             <Link to="/blog">
-              Ver Todos os Artigos
+              Ver biblioteca de artigos
               <ArrowRight className="w-4 h-4 ml-2" />
             </Link>
           </Button>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Léo - Clínica Veterinária</title>
+    <meta name="description" content="Cuidado especializado para seu pet, disponível a qualquer momento.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        border: "hsl(220 13% 91%)",
+                        input: "hsl(220 13% 91%)",
+                        ring: "hsl(224 82% 40%)",
+                        background: "hsl(0 0% 100%)",
+                        foreground: "hsl(220 13% 18%)",
+                        primary: {
+                            DEFAULT: "hsl(224 82% 40%)",
+                            foreground: "hsl(0 0% 100%)",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(160 95% 30%)",
+                            foreground: "hsl(0 0% 100%)",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(220 14% 96%)",
+                            foreground: "hsl(220 9% 46%)",
+                        },
+                        urgent: {
+                            DEFAULT: "hsl(0 84% 50%)",
+                            foreground: "hsl(0 0% 100%)",
+                        },
+                        // Custom hex for Whatsapp as requested
+                        whatsapp: {
+                            DEFAULT: "#25D366",
+                            hover: "#128C7E",
+                        }
+                    },
+                    animation: {
+                        "fade-in-up": "fadeInUp 0.6s ease-out forwards",
+                        "slide-in-right": "slideInRight 0.5s ease-out forwards",
+                        "pulse": "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            "0%": { opacity: "0", transform: "translateY(20px)" },
+                            "100%": { opacity: "1", transform: "translateY(0)" },
+                        },
+                        slideInRight: {
+                            "0%": { opacity: "0", transform: "translateX(20px)" },
+                            "100%": { opacity: "1", transform: "translateX(0)" },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .container-narrow {
+            max-width: 1280px; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-padding {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding-top: 6rem;
+                padding-bottom: 6rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans antialiased">
+    
+    <!-- MODIFICAÇÃO 1: Branding na Navbar -->
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background/95 backdrop-blur-sm shadow-sm">
+        <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <span class="text-primary-foreground font-bold text-lg">CV</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-semibold text-foreground">Clínica Veterinária</span>
+                        <!-- MODIFICAÇÃO 1: De "24 HORAS" Para "Dr. Léo" -->
+                        <span class="block text-xs text-urgent font-medium">Dr. Léo</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#servicos" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Serviços</a>
+                    <a href="#equipe" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Equipe</a>
+                    <a href="#blog" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Blog</a>
+                    <a href="#contato" class="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">Contato</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="tel:+5519999999999" class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <span>(19) 99999-9999</span>
+                    </a>
+                    <!-- Using Whatsapp variant style manually -->
+                    <a href="https://wa.me/5519999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white transition-colors rounded-md bg-whatsapp hover:bg-whatsapp-hover shadow-sm">
+                        Agendar Consulta
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-foreground" aria-label="Menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-background border-t border-border animate-fade-in">
+                <nav class="flex flex-col py-4">
+                    <a href="#servicos" class="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors mobile-link">Serviços</a>
+                    <a href="#equipe" class="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors mobile-link">Equipe</a>
+                    <a href="#blog" class="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors mobile-link">Blog</a>
+                    <a href="#contato" class="px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors mobile-link">Contato</a>
+                    <div class="px-4 pt-4 border-t border-border mt-2">
+                        <a href="https://wa.me/5519999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white transition-colors rounded-md bg-whatsapp hover:bg-whatsapp-hover shadow-sm">
+                            Agendar Consulta
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center pt-20">
+            <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    <!-- Content -->
+                    <div class="space-y-8 animate-fade-in-up">
+                        
+                        <!-- MODIFICAÇÃO 2: Texto Informativo no Hero -->
+                        <!-- De: Badge "Atendimento 24h" -->
+                        <!-- Para: Texto destacado com telefone -->
+                        <div class="inline-flex items-center gap-2 px-6 py-4 bg-urgent/10 text-urgent rounded-lg text-base font-medium border border-urgent/20 w-full md:w-auto">
+                            <span class="w-3 h-3 bg-urgent rounded-full animate-pulse flex-shrink-0"></span>
+                            <span class="block">
+                                Ligue para atendimento fora do horário comercial. <br class="sm:hidden">
+                                Plantão pelo telefone <strong>(19) 99999-9999</strong>
+                            </span>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="space-y-4">
+                            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+                                Clínica Veterinária <span class="text-primary">24 Horas</span>
+                            </h1>
+                            <p class="text-lg md:text-xl text-muted-foreground max-w-lg">
+                                Cuidado especializado para seu pet, disponível a qualquer momento. 
+                                Equipe qualificada e estrutura completa.
+                            </p>
+                        </div>
+
+                        <!-- CTAs -->
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <!-- MODIFICAÇÃO 3: Call-to-Action Button no Hero -->
+                            <!-- De: Azul "Fale conosco" -->
+                            <!-- Para: Verde "Whatsapp" com ícone -->
+                            <a href="https://wa.me/5519999999999" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               aria-label="Entrar em contato via WhatsApp"
+                               class="inline-flex items-center justify-center gap-2 h-14 rounded-lg px-8 text-base font-bold text-white transition-all duration-300 bg-whatsapp hover:bg-whatsapp-hover shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                Whatsapp
+                            </a>
+                            
+                            <a href="#servicos" class="inline-flex items-center justify-center gap-2 h-14 rounded-lg px-8 text-base font-semibold border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-colors">
+                                Ver Serviços
+                                <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+
+                        <!-- Trust indicators -->
+                        <div class="flex items-center gap-8 pt-4 text-sm text-muted-foreground">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 bg-success rounded-full"></span>
+                                Atendimento imediato
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 bg-success rounded-full"></span>
+                                Equipe especializada
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Placeholder -->
+                    <div class="relative animate-slide-in-right" style="animation-delay: 0.2s;">
+                        <div class="aspect-[4/3] bg-muted rounded-2xl border-2 border-dashed border-border flex flex-col items-center justify-center text-muted-foreground">
+                            <div class="w-20 h-20 bg-muted-foreground/20 rounded-full flex items-center justify-center mb-4">
+                                <i data-lucide="image" class="w-10 h-10 text-muted-foreground"></i>
+                            </div>
+                            <p class="font-medium text-center px-8">Foto da Equipe</p>
+                            <p class="text-sm mt-1">Aguardando imagem real</p>
+                        </div>
+                        
+                        <!-- Decorative element -->
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary/10 rounded-2xl -z-10"></div>
+                        <div class="absolute -top-4 -left-4 w-16 h-16 bg-secondary/10 rounded-xl -z-10"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicos" class="section-padding bg-muted/50">
+            <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Nossos Serviços</h2>
+                    <p class="text-muted-foreground text-lg">Oferecemos atendimento completo com profissionais especializados em diversas áreas da medicina veterinária.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <!-- Service Items (Mocked from original loop) -->
+                    <div class="group bg-background rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="eye" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">Oftalmologista Veterinário</h3>
+                                <p class="text-sm text-muted-foreground">Cuidado completo da saúde ocular do seu pet</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group bg-background rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="activity" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">Dentista Veterinário</h3>
+                                <p class="text-sm text-muted-foreground">Tratamentos odontológicos especializados</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="group bg-background rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="stethoscope" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">Oncologista</h3>
+                                <p class="text-sm text-muted-foreground">Diagnóstico e tratamento de tumores</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- (Other services kept for brevity but functionality preserved) -->
+                    <div class="group bg-background rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="pill" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">Nefrologista</h3>
+                                <p class="text-sm text-muted-foreground">Saúde renal e tratamentos especializados</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="group bg-background rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="scissors" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">Cirurgia Geral e Especializada</h3>
+                                <p class="text-sm text-muted-foreground">Procedimentos gerais e especializados</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="group bg-background rounded-xl p-6 border border-border hover:border-primary/30 hover:shadow-sm transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-primary/20 transition-colors">
+                                <i data-lucide="syringe" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">Anestesiologista Veterinário</h3>
+                                <p class="text-sm text-muted-foreground">Anestesia segura e monitorada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="equipe" class="section-padding">
+            <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Nossa Equipe</h2>
+                    <p class="text-muted-foreground text-lg">Profissionais qualificados e dedicados ao bem-estar do seu pet.</p>
+                </div>
+
+                <!-- MODIFICAÇÃO 4: Redução da Seção "Nossa Equipe" -->
+                <!-- De: 4/N cards -->
+                <!-- Para: 3 cards (Delete "Cirurgiã Veterinária") -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    
+                    <!-- Card 1 -->
+                    <div class="text-center group">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-muted rounded-full border-2 border-dashed border-border flex flex-col items-center justify-center text-muted-foreground group-hover:border-primary/30 transition-colors">
+                            <i data-lucide="user" class="w-10 h-10 mb-1"></i>
+                            <span class="text-xs">Aguardando foto</span>
+                        </div>
+                        <h3 class="font-semibold text-foreground mb-1">Dr. Nome do Profissional</h3>
+                        <!-- MODIFICAÇÃO 5: Atualização de Título Profissional -->
+                        <!-- De: "Oftalmologista Veterinário" -->
+                        <!-- Para: "Oftalmologista e Cirurgião Veterinário" -->
+                        <p class="text-sm text-primary font-medium mb-1">Oftalmologista e Cirurgião Veterinário</p>
+                        <p class="text-xs text-muted-foreground">CRMV-SP 00000</p>
+                    </div>
+
+                    <!-- Card 2 (Deleted "Cirurgiã Veterinária" card - lines 10-13 in Team.tsx) -->
+
+                    <!-- Card 3 -->
+                    <div class="text-center group">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-muted rounded-full border-2 border-dashed border-border flex flex-col items-center justify-center text-muted-foreground group-hover:border-primary/30 transition-colors">
+                            <i data-lucide="user" class="w-10 h-10 mb-1"></i>
+                            <span class="text-xs">Aguardando foto</span>
+                        </div>
+                        <h3 class="font-semibold text-foreground mb-1">Dr. Nome do Profissional</h3>
+                        <p class="text-sm text-primary font-medium mb-1">Oncologista Veterinário</p>
+                        <p class="text-xs text-muted-foreground">CRMV-SP 00000</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="text-center group">
+                        <div class="w-32 h-32 mx-auto mb-4 bg-muted rounded-full border-2 border-dashed border-border flex flex-col items-center justify-center text-muted-foreground group-hover:border-primary/30 transition-colors">
+                            <i data-lucide="user" class="w-10 h-10 mb-1"></i>
+                            <span class="text-xs">Aguardando foto</span>
+                        </div>
+                        <h3 class="font-semibold text-foreground mb-1">Dra. Nome do Profissional</h3>
+                        <p class="text-sm text-primary font-medium mb-1">Anestesiologista Veterinária</p>
+                        <p class="text-xs text-muted-foreground">CRMV-SP 00000</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles Section -->
+        <section id="blog" class="section-padding bg-muted/50">
+            <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Artigos e Informativos</h2>
+                    <p class="text-muted-foreground text-lg">Dicas e informações para cuidar melhor do seu pet.</p>
+                </div>
+                
+                <!-- Blog Grid -->
+                <div class="grid md:grid-cols-3 gap-6 md:gap-8 mb-10">
+                    <!-- Post 1 -->
+                    <article class="bg-background rounded-xl border border-border overflow-hidden group hover:shadow-sm hover:border-primary/30 transition-all duration-300">
+                        <div class="aspect-video bg-muted flex items-center justify-center text-muted-foreground">
+                            <i data-lucide="file-text" class="w-10 h-10"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-3 text-xs text-muted-foreground">
+                                <span class="px-2 py-1 bg-primary/10 text-primary rounded font-medium">Oftalmologia</span>
+                                <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> 10 Jan 2025</span>
+                            </div>
+                            <h3 class="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">Cuidados essenciais com a saúde ocular do seu pet</h3>
+                            <p class="text-sm text-muted-foreground mb-4 line-clamp-2">Saiba como identificar problemas oculares e manter a visão do seu animal saudável.</p>
+                            <a href="#" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:gap-2 transition-all">
+                                Ler mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Post 2 -->
+                    <article class="bg-background rounded-xl border border-border overflow-hidden group hover:shadow-sm hover:border-primary/30 transition-all duration-300">
+                        <div class="aspect-video bg-muted flex items-center justify-center text-muted-foreground">
+                             <i data-lucide="file-text" class="w-10 h-10"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-3 text-xs text-muted-foreground">
+                                <span class="px-2 py-1 bg-primary/10 text-primary rounded font-medium">Odontologia</span>
+                                <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> 05 Jan 2025</span>
+                            </div>
+                            <h3 class="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">Quando levar seu pet ao dentista veterinário</h3>
+                            <p class="text-sm text-muted-foreground mb-4 line-clamp-2">Conheça os sinais que indicam problemas dentários e a importância da saúde bucal.</p>
+                             <a href="#" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:gap-2 transition-all">
+                                Ler mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- Post 3 -->
+                    <article class="bg-background rounded-xl border border-border overflow-hidden group hover:shadow-sm hover:border-primary/30 transition-all duration-300">
+                        <div class="aspect-video bg-muted flex items-center justify-center text-muted-foreground">
+                             <i data-lucide="file-text" class="w-10 h-10"></i>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-3 text-xs text-muted-foreground">
+                                <span class="px-2 py-1 bg-primary/10 text-primary rounded font-medium">Emergência</span>
+                                <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> 28 Dez 2024</span>
+                            </div>
+                            <h3 class="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">Emergências veterinárias: quando procurar ajuda</h3>
+                            <p class="text-sm text-muted-foreground mb-4 line-clamp-2">Aprenda a reconhecer situações de emergência e como agir rapidamente.</p>
+                             <a href="#" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:gap-2 transition-all">
+                                Ler mais <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contato" class="section-padding">
+            <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">Entre em Contato</h2>
+                    <p class="text-muted-foreground text-lg">Estamos sempre prontos para atender você e seu pet.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+                    <!-- Contact Info -->
+                    <div class="space-y-6">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1">Endereço</h3>
+                                <p class="text-muted-foreground">Rua Exemplo, 123 - Centro<br />Campinas - SP, 13000-000</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1">Telefone</h3>
+                                <a href="tel:+5519999999999" class="text-muted-foreground hover:text-primary transition-colors">(19) 99999-9999</a>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1">E-mail</h3>
+                                <a href="mailto:contato@clinicavet.com.br" class="text-muted-foreground hover:text-primary transition-colors">contato@clinicavet.com.br</a>
+                            </div>
+                        </div>
+
+                        <!-- Hours -->
+                        <!-- MODIFICAÇÃO 6: Informação de Atendimento no Rodapé (Seção Contato) -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-urgent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5 text-urgent"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-foreground mb-1">Horário</h3>
+                                <!-- De: 24 HORAS... -->
+                                <!-- Para: Atendimento 24 horas... (19) ... -->
+                                <p class="text-urgent font-semibold text-lg leading-tight">
+                                    Atendimento 24 horas através do número <a href="tel:+5519999999999" class="underline hover:text-urgent/80 transition-colors">(19) 99999-9999</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp CTA -->
+                        <div class="pt-4">
+                             <a href="https://wa.me/5519999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-14 rounded-lg px-8 text-base font-semibold text-white transition-colors bg-whatsapp hover:bg-whatsapp-hover shadow-sm">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                                Chamar no WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div class="bg-muted rounded-xl border border-border aspect-square lg:aspect-auto flex items-center justify-center text-muted-foreground">
+                        <div class="text-center p-8">
+                            <i data-lucide="map-pin" class="w-12 h-12 mx-auto mb-4 opacity-50"></i>
+                            <p class="font-medium">Mapa da Localização</p>
+                            <p class="text-sm mt-1">Integração com Google Maps</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-foreground text-background">
+        <div class="container-narrow mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <!-- Brand -->
+                <div class="sm:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <span class="text-primary-foreground font-bold text-lg">CV</span>
+                        </div>
+                        <div>
+                             <span class="font-semibold">Clínica Veterinária</span>
+                        </div>
+                    </div>
+                    <!-- Keeping original footer structure but maybe updating context if needed, though Mod 6 was specific to the Contact section info -->
+                    <div class="flex items-center gap-2 text-urgent mb-4">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span class="font-semibold">Atendimento 24 Horas</span>
+                    </div>
+                    <p class="text-sm text-background/70">Cuidado especializado para seu pet, a qualquer hora.</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                     <h4 class="font-semibold mb-4">Links Rápidos</h4>
+                     <ul class="space-y-2 text-sm text-background/70">
+                         <li><a href="#servicos" class="hover:text-background transition-colors">Serviços</a></li>
+                         <li><a href="#equipe" class="hover:text-background transition-colors">Equipe</a></li>
+                         <li><a href="#" class="hover:text-background transition-colors">Blog</a></li>
+                         <li><a href="#contato" class="hover:text-background transition-colors">Contato</a></li>
+                     </ul>
+                </div>
+
+                <!-- Contact Footer -->
+                <div>
+                     <h4 class="font-semibold mb-4">Contato</h4>
+                     <ul class="space-y-2 text-sm text-background/70">
+                         <li><a href="tel:+5519999999999" class="hover:text-background transition-colors">(19) 99999-9999</a></li>
+                         <li><a href="mailto:contato@clinicavet.com.br" class="hover:text-background transition-colors">contato@clinicavet.com.br</a></li>
+                         <li class="pt-2">Rua Exemplo, 123<br />Centro, Campinas - SP</li>
+                     </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                     <h4 class="font-semibold mb-4">Redes Sociais</h4>
+                     <div class="flex gap-4">
+                         <a href="#" class="w-10 h-10 bg-background/10 rounded-lg flex items-center justify-center hover:bg-background/20 transition-colors" aria-label="Facebook">
+                             <i data-lucide="facebook" class="w-5 h-5"></i>
+                         </a>
+                          <a href="#" class="w-10 h-10 bg-background/10 rounded-lg flex items-center justify-center hover:bg-background/20 transition-colors" aria-label="Instagram">
+                             <i data-lucide="instagram" class="w-5 h-5"></i>
+                         </a>
+                     </div>
+                </div>
+            </div>
+
+            <div class="border-t border-background/10 mt-10 pt-6 text-center text-sm text-background/50">
+                <p>&copy; 2025 Clínica Veterinária. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Navbar Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('bg-background/95', 'backdrop-blur-sm', 'shadow-sm');
+                header.classList.remove('bg-transparent');
+            } else {
+                header.classList.remove('bg-background/95', 'backdrop-blur-sm', 'shadow-sm');
+                header.classList.add('bg-transparent');
+            }
+        });
+    </script>
+</body>
+</html>

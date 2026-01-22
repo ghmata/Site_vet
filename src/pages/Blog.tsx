@@ -57,19 +57,20 @@ const Blog = () => {
       
       <main className="pt-20">
         {/* Hero */}
-        <section className="section-padding bg-muted/50">
-          <div className="container-narrow mx-auto">
-            <Button variant="ghost" size="sm" className="mb-6" asChild>
+        {/* Hero */}
+        <section className="section-padding bg-muted/50 min-h-[40vh] flex flex-col items-center justify-center text-center">
+          <div className="container-narrow mx-auto flex flex-col items-center">
+            <Button variant="ghost" size="sm" className="mb-6 hover:bg-background/50" asChild>
               <Link to="/">
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Voltar ao início
               </Link>
             </Button>
             
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
               Blog
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
               Artigos, dicas e informações para ajudar você a cuidar melhor do seu pet.
             </p>
           </div>

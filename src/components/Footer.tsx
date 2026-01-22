@@ -20,9 +20,15 @@ const Footer = () => {
               </div>
             </div>
             
-            <div className="flex items-center gap-3 text-red-400 bg-red-400/5 px-4 py-3 rounded-xl border border-red-400/10">
-              <Clock className="w-5 h-5 flex-shrink-0" />
-              <span className="font-bold text-sm">Plantão 24 Horas</span>
+            <div className="flex flex-col gap-2 mb-4">
+               <div className="flex items-center gap-2 text-foreground/80 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 w-fit">
+                <Clock className="w-4 h-4 text-primary" />
+                <span className="font-medium text-xs">Seg-Sex: 08h às 18h</span>
+              </div>
+              <div className="flex items-center gap-2 text-red-400 bg-red-400/5 px-3 py-1.5 rounded-lg border border-red-400/10 w-fit">
+                <Clock className="w-4 h-4 flex-shrink-0" />
+                <span className="font-bold text-xs">Plantão 24h (Fins de semana e após 18h)</span>
+              </div>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
               O melhor cuidado para o seu melhor amigo, com tecnologia de ponta e muito carinho, disponível a qualquer hora do dia ou da noite.

@@ -82,16 +82,26 @@ const Contact = () => {
                 <Clock className="w-7 h-7" />
               </div>
               <div>
-                <h3 className="font-bold text-foreground mb-1">Horário de Atendimento</h3>
-                <p className="text-red-600 font-bold text-xl leading-tight mb-1">
-                    Plantão 24 Horas
-                </p>
-                <p className="text-sm text-foreground/70 mb-2">
-                    Ligue agora: <a href="tel:+5519999999999" className="underline font-bold hover:text-red-700">(19) 99999-9999</a>
-                </p>
-                <p className="text-xs text-muted-foreground uppercase tracking-wide font-medium">
-                  Inclusive Domingos e Feriados
-                </p>
+                <h3 className="font-bold text-foreground mb-2">Horário de Atendimento</h3>
+                
+                 {/* Commercial Hours */}
+                <div className="mb-3 border-b border-red-200/30 pb-3">
+                  <p className="font-medium text-foreground/80 text-sm">Comercial (Seg - Sex):</p>
+                  <p className="text-foreground font-bold text-lg">08:00 às 18:00</p>
+                </div>
+
+                {/* Emergency Hours */}
+                <div>
+                  <p className="text-red-600 font-bold text-lg leading-tight mb-1">
+                      Plantão Emergencial
+                  </p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide font-medium mb-1">
+                    Após às 18h, Domingos e Feriados
+                  </p>
+                  <p className="text-sm text-foreground/70">
+                      Telefone: <a href="tel:+5519999999999" className="underline font-bold hover:text-red-700 transition-colors">(19) 99999-9999</a>
+                  </p>
+                </div>
               </div>
             </div>
 

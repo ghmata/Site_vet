@@ -20,7 +20,7 @@ const Hero = () => {
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
               </span>
               <span className="text-sm font-medium text-foreground/80">
-                Plantão 24h: <a href="tel:+5519999999999" className="font-bold text-red-600 hover:text-red-700 transition-colors ml-1">(19) 99999-9999</a>
+                Plantão pelo telefone <a href="tel:+5519983989800" className="font-bold text-red-600 hover:text-red-700 transition-colors ml-1">19 983989800</a>
               </span>
             </div>
 
@@ -47,7 +47,7 @@ const Hero = () => {
                 className="h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg shadow-green-500/20 hover:shadow-green-500/40 rounded-full px-8 text-base font-semibold hover:-translate-y-1 transition-all duration-300"
               >
                 <a
-                  href="https://wa.me/5519999999999"
+                  href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2"
@@ -76,7 +76,7 @@ const Hero = () => {
               </div>
               <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-background/50 border border-border/50">
                 <div className="w-2 h-2 bg-primary rounded-full shadow-[0_0_8px_rgba(var(--primary),0.5)]" />
-                Equipe especializada
+                Atendimento especializado
               </div>
             </div>
           </div>
@@ -91,10 +91,10 @@ const Hero = () => {
 
               <div className="relative w-24 h-24 bg-white shadow-xl shadow-black/5 rounded-3xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
                 <svg className="w-10 h-10 text-primary/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
               </div>
-              <p className="font-bold text-lg text-foreground/80 text-center px-8 z-10">Equipe Dr. Léo</p>
+              <p className="font-bold text-lg text-foreground/80 text-center px-8 z-10">Clínica Dr. Léo</p>
               <p className="text-sm mt-2 text-muted-foreground/80 z-10 bg-white/50 px-3 py-1 rounded-full border border-white/40">Aguardando imagem</p>
             </div>
             

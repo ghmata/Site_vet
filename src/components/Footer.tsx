@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Clock } from 'lucide-react';
 
 const Footer = () => {
@@ -27,7 +26,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-2 text-red-400 bg-red-400/5 px-3 py-1.5 rounded-lg border border-red-400/10 w-fit">
                 <Clock className="w-4 h-4 flex-shrink-0" />
-                <span className="font-bold text-xs">Plantão 24h (Fins de semana e após 18h)</span>
+                <span className="font-bold text-xs">Plantão 24h: (19) 98398-9800</span>
               </div>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed">
@@ -46,18 +45,6 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#equipe" className="hover:text-primary transition-colors flex items-center gap-2 group">
-                  <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Corpo Clínico
-                </a>
-              </li>
-              <li>
-                <Link to="/blog" className="hover:text-primary transition-colors flex items-center gap-2 group">
-                  <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Blog e Dicas
-                </Link>
-              </li>
-              <li>
                 <a href="#contato" className="hover:text-primary transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
                   Fale Conosco
@@ -71,9 +58,9 @@ const Footer = () => {
             <h4 className="font-bold text-lg mb-6 text-white inline-block border-b-2 border-primary/50 pb-1">Contato</h4>
             <ul className="space-y-4 text-sm text-gray-400">
               <li>
-                <a href="tel:+5519999999999" className="hover:text-white transition-colors block group">
+                <a href="tel:+5519983989800" className="hover:text-white transition-colors block group">
                   <span className="block text-xs text-gray-500 mb-0.5">Telefone / WhatsApp</span>
-                  <span className="text-base font-medium group-hover:underline decoration-primary/50 underline-offset-4">(19) 99999-9999</span>
+                  <span className="text-base font-medium group-hover:underline decoration-primary/50 underline-offset-4">(19) 98398-9800</span>
                 </a>
               </li>
               <li>

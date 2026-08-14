@@ -51,10 +51,10 @@ const Contact = () => {
                 <div>
                     <h3 className="font-bold text-base text-foreground mb-1">Telefone</h3>
                     <a 
-                    href="tel:+5519999999999" 
+                    href="tel:+5519983989800" 
                     className="text-muted-foreground hover:text-primary font-medium transition-colors"
                     >
-                    (19) 99999-9999
+                    (19) 98398-9800
                     </a>
                 </div>
                 </div>
@@ -93,13 +93,13 @@ const Contact = () => {
                 {/* Emergency Hours */}
                 <div>
                   <p className="text-red-600 font-bold text-lg leading-tight mb-1">
-                      Plantão Emergencial
+                      Plantão pelo telefone 19 983989800
                   </p>
                   <p className="text-xs text-muted-foreground uppercase tracking-wide font-medium mb-1">
                     Após às 18h, Domingos e Feriados
                   </p>
                   <p className="text-sm text-foreground/70">
-                      Telefone: <a href="tel:+5519999999999" className="underline font-bold hover:text-red-700 transition-colors">(19) 99999-9999</a>
+                      Telefone: <a href="tel:+5519983989800" className="underline font-bold hover:text-red-700 transition-colors">(19) 98398-9800</a>
                   </p>
                 </div>
               </div>
@@ -109,7 +109,7 @@ const Contact = () => {
             <div className="pt-2">
               <Button variant="whatsapp" size="xl" className="w-full rounded-2xl h-16 text-lg shadow-lg shadow-green-500/20 hover:shadow-green-500/30 hover:-translate-y-1 transition-all" asChild>
                 <a
-                  href="https://wa.me/5519999999999?text=Olá! Vim pelo site e gostaria de informações."
+                  href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
                   target="_blank"
                   rel="noopener noreferrer"
                 >

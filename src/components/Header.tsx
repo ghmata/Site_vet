@@ -19,8 +19,6 @@ const Header = () => {
 
   const navLinks = [
     { href: isHomePage ? '#servicos' : '/#servicos', label: 'Serviços' },
-    { href: isHomePage ? '#equipe' : '/#equipe', label: 'Equipe' },
-    { href: '/blog', label: 'Blog' },
     { href: isHomePage ? '#contato' : '/#contato', label: 'Contato' },
   ];
 
@@ -86,11 +84,11 @@ const Header = () => {
 
           {/* Right Actions */}
           <div className="hidden md:flex items-center gap-6">
-            <a href="tel:+5519999999999" className="group flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="tel:+5519983989800" className="group flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               <div className="w-8 h-8 rounded-full bg-muted group-hover:bg-primary/10 flex items-center justify-center transition-colors">
                 <Phone className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </div>
-              <span className="hidden lg:inline">(19) 99999-9999</span>
+              <span className="hidden lg:inline">(19) 98398-9800</span>
             </a>
             <Button 
               variant="whatsapp" 
@@ -99,7 +97,7 @@ const Header = () => {
               className="rounded-full shadow-lg shadow-green-500/20 hover:shadow-green-500/30 transition-all duration-300"
             >
               <a
-                href="https://wa.me/5519999999999?text=Olá! Vim pelo site e gostaria de informações."
+                href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -149,7 +147,7 @@ const Header = () => {
               <div className="pt-4 mt-2 border-t border-border">
                 <Button variant="whatsapp" className="w-full rounded-xl h-12 text-base shadow-lg shadow-green-500/10" asChild>
                   <a
-                    href="https://wa.me/5519999999999?text=Olá! Vim pelo site e gostaria de informações."
+                    href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -157,9 +155,9 @@ const Header = () => {
                   </a>
                 </Button>
                 <div className="mt-4 text-center">
-                    <a href="tel:+5519999999999" className="text-sm text-muted-foreground hover:text-foreground font-medium py-2 px-4 rounded-lg hover:bg-muted inline-flex items-center gap-2">
+                    <a href="tel:+5519983989800" className="text-sm text-muted-foreground hover:text-foreground font-medium py-2 px-4 rounded-lg hover:bg-muted inline-flex items-center gap-2">
                         <Phone className="w-4 h-4" />
-                        (19) 99999-9999
+                        (19) 98398-9800
                     </a>
                 </div>
               </div>

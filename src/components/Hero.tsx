@@ -47,7 +47,7 @@ const Hero = () => {
                 className="h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-lg shadow-green-500/20 hover:shadow-green-500/40 rounded-full px-8 text-base font-semibold hover:-translate-y-1 transition-all duration-300"
               >
                 <a
-                  href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
+                  href="https://wa.me/5519999047005?text=Olá! Vim pelo site e gostaria de agendar uma consulta."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2"
@@ -81,26 +81,39 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Image Placeholder */}
-          <div className="relative animate-slide-in-right lg:pl-10" style={{ animationDelay: '0.2s' }}>
-            <div className="relative z-10 aspect-[4/3] bg-gradient-to-br from-muted/50 to-muted/30 rounded-[2rem] border border-white/20 shadow-2xl shadow-primary/5 flex flex-col items-center justify-center text-muted-foreground overflow-hidden backdrop-blur-sm group">
-              
-              {/* Abstract decorative circles inside the placeholder */}
-              <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:bg-primary/10 transition-colors duration-700"></div>
-              <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-400/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl group-hover:bg-blue-400/10 transition-colors duration-700"></div>
-
-              <div className="relative w-24 h-24 bg-white shadow-xl shadow-black/5 rounded-3xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                <svg className="w-10 h-10 text-primary/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                </svg>
+          {/* Hero Image Section */}
+          <div className="relative animate-slide-in-right lg:pl-6" style={{ animationDelay: '0.2s' }}>
+            <div className="relative z-10 rounded-[2.5rem] overflow-hidden border border-white/40 shadow-2xl shadow-primary/10 bg-white/40 backdrop-blur-sm p-3">
+              <div className="relative aspect-[4/5] sm:aspect-[4/4] lg:aspect-[4/5] rounded-[2rem] overflow-hidden group">
+                <img 
+                  src="/images/foto-dr-leo.jpeg" 
+                  alt="Dr. Leonardo Fiorio - Médico Veterinário" 
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                />
+                
+                {/* Overlay gradient at the bottom */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                
+                {/* Floating badge inside image */}
+                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/50 shadow-xl flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                    <img 
+                      src="/images/foto-doguinho.png" 
+                      alt="Cuidado Pet" 
+                      className="w-full h-full object-cover" 
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-foreground text-sm leading-tight">Dr. Leonardo Fiorio</h3>
+                    <p className="text-xs text-muted-foreground font-medium">Médico Veterinário • Clínica Dr. Léo</p>
+                  </div>
+                </div>
               </div>
-              <p className="font-bold text-lg text-foreground/80 text-center px-8 z-10">Clínica Dr. Léo</p>
-              <p className="text-sm mt-2 text-muted-foreground/80 z-10 bg-white/50 px-3 py-1 rounded-full border border-white/40">Aguardando imagem</p>
             </div>
             
-            {/* Decorative background elements - enhanced */}
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse" style={{ animationDuration: '4s' }} />
-            <div className="absolute -top-8 -left-8 w-32 h-32 bg-secondary/20 rounded-full blur-2xl -z-10 animate-pulse" style={{ animationDuration: '5s' }} />
+            {/* Decorative background elements */}
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 bg-primary/15 rounded-full blur-3xl -z-10 animate-pulse" style={{ animationDuration: '4s' }} />
+            <div className="absolute -top-8 -left-8 w-32 h-32 bg-secondary/30 rounded-full blur-2xl -z-10 animate-pulse" style={{ animationDuration: '5s' }} />
           </div>
         </div>
       </div>

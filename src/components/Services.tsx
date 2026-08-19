@@ -7,8 +7,10 @@ import {
   Camera, 
   Home, 
   FlaskConical,
-  Activity
+  Activity,
+  MessageCircle
 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const services = [
   {
@@ -104,6 +106,46 @@ const Services = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Banner CTA */}
+        <div className="mt-16 bg-gradient-to-r from-primary via-primary/95 to-primary/80 rounded-[2.5rem] p-8 md:p-12 text-white shadow-xl shadow-primary/20 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="space-y-4 max-w-xl z-10 text-center md:text-left">
+            <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-wider">
+              Atendimento Humanizado
+            </span>
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight">
+              Seu pet merece o melhor cuidado e carinho
+            </h3>
+            <p className="text-white/90 text-base md:text-lg leading-relaxed">
+              Agende uma consulta ou tire suas dúvidas diretamente pelo nosso WhatsApp de atendimento.
+            </p>
+            <div className="pt-2">
+              <Button
+                variant="whatsapp"
+                size="xl"
+                className="bg-white text-foreground hover:bg-white/90 shadow-lg rounded-full font-bold px-8 h-14"
+                asChild
+              >
+                <a
+                  href="https://wa.me/5519999047005?text=Olá! Vim pelo site e gostaria de agendar uma consulta."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="w-5 h-5 mr-2 text-green-600" />
+                  Agendar pelo WhatsApp
+                </a>
+              </Button>
+            </div>
+          </div>
+          
+          <div className="w-44 h-44 md:w-52 md:h-52 rounded-full bg-white/10 p-2.5 flex-shrink-0 backdrop-blur-sm border border-white/20 shadow-2xl relative z-10 overflow-hidden">
+            <img
+              src="/images/foto-gatinho.jpeg"
+              alt="Cuidado e Carinho Veterinário"
+              className="w-full h-full object-cover rounded-full"
+            />
+          </div>
         </div>
       </div>
     </section>

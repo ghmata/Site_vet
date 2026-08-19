@@ -42,9 +42,11 @@ const Header = () => {
         <div className="flex items-center justify-between h-16 md:h-20 transition-all duration-300">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className={`w-10 h-10 md:w-12 md:h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300 ${isScrolled || !isHomePage ? 'shadow-primary/20' : ''}`}>
-              <span className="text-primary-foreground font-bold text-xl">CV</span>
-            </div>
+            <img 
+              src="/images/logo.jpeg" 
+              alt="Clínica Veterinária Dr. Léo" 
+              className="w-11 h-11 md:w-13 md:h-13 rounded-xl object-contain bg-white shadow-md group-hover:scale-105 transition-transform duration-300 border border-border/40"
+            />
             <div className="hidden sm:block">
               <span className={`font-bold text-lg leading-tight block ${isScrolled || !isHomePage ? 'text-foreground' : 'text-foreground/90'}`}>
                 Clínica Veterinária
@@ -84,11 +86,11 @@ const Header = () => {
 
           {/* Right Actions */}
           <div className="hidden md:flex items-center gap-6">
-            <a href="tel:+5519983989800" className="group flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="tel:+5519999047005" className="group flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
               <div className="w-8 h-8 rounded-full bg-muted group-hover:bg-primary/10 flex items-center justify-center transition-colors">
                 <Phone className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
               </div>
-              <span className="hidden lg:inline">(19) 98398-9800</span>
+              <span className="hidden lg:inline">(19) 99904-7005</span>
             </a>
             <Button 
               variant="whatsapp" 
@@ -97,7 +99,7 @@ const Header = () => {
               className="rounded-full shadow-lg shadow-green-500/20 hover:shadow-green-500/30 transition-all duration-300"
             >
               <a
-                href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
+                href="https://wa.me/5519999047005?text=Olá! Vim pelo site e gostaria de agendar uma consulta."
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -147,7 +149,7 @@ const Header = () => {
               <div className="pt-4 mt-2 border-t border-border">
                 <Button variant="whatsapp" className="w-full rounded-xl h-12 text-base shadow-lg shadow-green-500/10" asChild>
                   <a
-                    href="https://wa.me/5519983989800?text=Olá! Vim pelo site e gostaria de informações."
+                    href="https://wa.me/5519999047005?text=Olá! Vim pelo site e gostaria de agendar uma consulta."
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -155,9 +157,9 @@ const Header = () => {
                   </a>
                 </Button>
                 <div className="mt-4 text-center">
-                    <a href="tel:+5519983989800" className="text-sm text-muted-foreground hover:text-foreground font-medium py-2 px-4 rounded-lg hover:bg-muted inline-flex items-center gap-2">
+                    <a href="tel:+5519999047005" className="text-sm text-muted-foreground hover:text-foreground font-medium py-2 px-4 rounded-lg hover:bg-muted inline-flex items-center gap-2">
                         <Phone className="w-4 h-4" />
-                        (19) 98398-9800
+                        (19) 99904-7005
                     </a>
                 </div>
               </div>

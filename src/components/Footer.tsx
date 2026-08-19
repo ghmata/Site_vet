@@ -22,34 +22,51 @@ const Footer = () => {
             </div>
             
             <div className="flex flex-col gap-2 mb-4">
-              <div className="flex items-center gap-2 text-foreground/80 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 w-fit">
-                <Clock className="w-4 h-4 text-primary" />
-                <span className="font-medium text-xs">Seg-Sex: 08h-18h • Sáb: 08h-12h</span>
+              <div className="flex items-center gap-2 text-gray-200 bg-white/10 px-3 py-2 rounded-lg border border-white/10 w-fit shadow-sm">
+                <Clock className="w-4 h-4 text-primary flex-shrink-0" />
+                <span className="font-medium text-xs">Seg-Sex: 08h às 18h • Sáb: 08h às 12h</span>
               </div>
-              <div className="flex items-center gap-2 text-red-400 bg-red-400/5 px-3 py-1.5 rounded-lg border border-red-400/10 w-fit">
+              <div className="flex items-center gap-2 text-red-400 bg-red-400/10 px-3 py-2 rounded-lg border border-red-400/20 w-fit shadow-sm">
                 <Clock className="w-4 h-4 flex-shrink-0" />
                 <span className="font-bold text-xs">Plantão 24h: (19) 98398-9800</span>
               </div>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              O melhor cuidado para o seu melhor amigo, com tecnologia de ponta e muito carinho, disponível a qualquer hora do dia ou da noite.
+            <p className="text-sm text-gray-300 leading-relaxed">
+              Medicina veterinária de excelência com atendimento humanizado em Rio Claro - SP. Cuidando do seu pet com carinho e dedicação 24 horas por dia.
             </p>
           </div>
 
           {/* Links */}
           <div>
             <h4 className="font-bold text-lg mb-6 text-white inline-block border-b-2 border-primary/50 pb-1">Navegação</h4>
-            <ul className="space-y-4 text-sm text-gray-400">
+            <ul className="space-y-3.5 text-sm text-gray-300">
+              <li>
+                <a href="#" className="hover:text-primary transition-colors flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Início
+                </a>
+              </li>
               <li>
                 <a href="#servicos" className="hover:text-primary transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Serviços
+                  Especialidades & Serviços
                 </a>
               </li>
               <li>
                 <a href="#contato" className="hover:text-primary transition-colors flex items-center gap-2 group">
                   <span className="w-1.5 h-1.5 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
-                  Fale Conosco
+                  Localização & Mapa
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="https://wa.me/5519999047005?text=Olá! Vim pelo site e gostaria de agendar uma consulta." 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-green-400 transition-colors flex items-center gap-2 group text-green-400/90 font-medium"
+                >
+                  <span className="w-1.5 h-1.5 bg-green-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                  Agendar Consulta
                 </a>
               </li>
             </ul>
@@ -58,28 +75,28 @@ const Footer = () => {
           {/* Contact */}
           <div>
             <h4 className="font-bold text-lg mb-6 text-white inline-block border-b-2 border-primary/50 pb-1">Contato</h4>
-            <ul className="space-y-4 text-sm text-gray-400">
+            <ul className="space-y-4 text-sm text-gray-300">
               <li>
                 <a href="tel:+5519999047005" className="hover:text-white transition-colors block group">
-                  <span className="block text-xs text-gray-500 mb-0.5">Agendamento (WhatsApp)</span>
-                  <span className="text-base font-medium group-hover:underline decoration-primary/50 underline-offset-4">(19) 99904-7005</span>
+                  <span className="block text-xs text-gray-400 mb-0.5">Agendamento (WhatsApp)</span>
+                  <span className="text-base font-medium group-hover:underline decoration-primary/50 underline-offset-4 text-white">(19) 99904-7005</span>
                 </a>
               </li>
               <li>
-                <a href="tel:+5519983989800" className="hover:text-white transition-colors block group">
-                  <span className="block text-xs text-red-400 mb-0.5 font-medium">Plantão Emergencial</span>
-                  <span className="text-base font-medium group-hover:underline decoration-red-400 underline-offset-4 text-red-400">(19) 98398-9800</span>
+                <a href="tel:+5519983989800" className="hover:text-red-300 transition-colors block group">
+                  <span className="block text-xs text-red-400 mb-0.5 font-medium">Plantão 24 Horas</span>
+                  <span className="text-base font-bold group-hover:underline decoration-red-400 underline-offset-4 text-red-400">(19) 98398-9800</span>
                 </a>
               </li>
               <li>
                 <a href="mailto:contato@vet24horas.com.br" className="hover:text-white transition-colors block group">
-                  <span className="block text-xs text-gray-500 mb-0.5">E-mail</span>
-                  <span className="text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4">contato@vet24horas.com.br</span>
+                  <span className="block text-xs text-gray-400 mb-0.5">E-mail</span>
+                  <span className="text-sm font-medium group-hover:underline decoration-primary/50 underline-offset-4 text-gray-200">contato@vet24horas.com.br</span>
                 </a>
               </li>
               <li>
-                 <span className="block text-xs text-gray-500 mb-0.5">Endereço</span>
-                <span className="text-white/90 text-sm">Av. 14-A, 254 - Vila Indaiá<br />Rio Claro - SP, CEP 13506-770</span>
+                <span className="block text-xs text-gray-400 mb-0.5">Endereço</span>
+                <span className="text-white text-sm">Av. 14-A, 254 - Vila Indaiá<br />Rio Claro - SP, CEP 13506-770</span>
               </li>
             </ul>
           </div>
@@ -87,17 +104,17 @@ const Footer = () => {
           {/* Social */}
           <div>
             <h4 className="font-bold text-lg mb-6 text-white inline-block border-b-2 border-primary/50 pb-1">Redes Sociais</h4>
-            <p className="text-sm text-gray-400 mb-4">Siga o Dr. Leonardo Fiorio no Instagram:</p>
+            <p className="text-sm text-gray-300 mb-4">Acompanhe as novidades no Instagram:</p>
             <div className="flex flex-col gap-3">
               <a
                 href="https://www.instagram.com/medvetleonardo.fiorio/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-3 bg-white/5 border border-white/10 rounded-xl flex items-center gap-3 hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 group"
+                className="px-4 py-3 bg-white/10 border border-white/10 rounded-xl flex items-center gap-3 hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 group shadow-sm"
                 aria-label="Instagram Dr. Leonardo Fiorio"
               >
-                <Instagram className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors flex-shrink-0" />
-                <span className="text-xs font-medium text-gray-300 group-hover:text-white transition-colors truncate">@medvetleonardo.fiorio</span>
+                <Instagram className="w-5 h-5 text-pink-400 group-hover:text-white transition-colors flex-shrink-0" />
+                <span className="text-xs font-semibold text-white truncate">@medvetleonardo.fiorio</span>
               </a>
             </div>
           </div>

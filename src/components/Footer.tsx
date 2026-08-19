@@ -107,14 +107,14 @@ const Footer = () => {
             <p className="text-sm text-gray-300 mb-4">Acompanhe as novidades no Instagram:</p>
             <div className="flex flex-col gap-3">
               <a
-                href="https://www.instagram.com/medvetleonardo.fiorio/"
+                href="https://www.instagram.com/medvetleonardofiorio/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-3 bg-white/10 border border-white/10 rounded-xl flex items-center gap-3 hover:bg-primary hover:border-primary hover:text-white transition-all duration-300 group shadow-sm"
                 aria-label="Instagram Dr. Leonardo Fiorio"
               >
                 <Instagram className="w-5 h-5 text-pink-400 group-hover:text-white transition-colors flex-shrink-0" />
-                <span className="text-xs font-semibold text-white truncate">@medvetleonardo.fiorio</span>
+                <span className="text-xs font-semibold text-white truncate">@medvetleonardofiorio</span>
               </a>
             </div>
           </div>

@@ -32,26 +32,26 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled || !isHomePage
-          ? 'bg-background/80 backdrop-blur-md shadow-sm border-b border-border/50'
-          : 'bg-transparent py-4'
+      className={`fixed top-0 left-0 right-0 w-full max-w-full z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-border/60 py-2'
+          : 'bg-white/90 md:bg-white/80 backdrop-blur-md border-b border-border/40 shadow-xs py-2.5 md:py-3.5'
       }`}
     >
-      <div className="container-narrow mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20 transition-all duration-300">
+      <div className="container-narrow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-13 md:h-16 w-full">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <img 
               src="/images/logo.jpeg" 
               alt="Clínica Veterinária Dr. Léo" 
-              className="w-11 h-11 md:w-13 md:h-13 rounded-xl object-contain bg-white shadow-md group-hover:scale-105 transition-transform duration-300 border border-border/40"
+              className="w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl object-contain bg-white shadow-sm group-hover:scale-105 transition-transform duration-300 border border-border/60"
             />
-            <div className="hidden sm:block">
-              <span className={`font-bold text-lg leading-tight block ${isScrolled || !isHomePage ? 'text-foreground' : 'text-foreground/90'}`}>
+            <div className="flex flex-col">
+              <span className="font-bold text-sm sm:text-lg leading-tight block text-foreground">
                 Clínica Veterinária
               </span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary mt-0.5">
+              <span className="inline-flex items-center w-fit px-1.5 py-0.2 rounded-full text-[10px] sm:text-[11px] font-bold bg-primary/10 text-primary">
                 Dr. Léo
               </span>
             </div>
@@ -120,8 +120,8 @@ const Header = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-md border-b border-border shadow-lg animate-fade-in">
-            <nav className="flex flex-col py-6 px-4 space-y-2">
+          <div className="md:hidden absolute top-full left-0 right-0 w-full max-w-full bg-background/95 backdrop-blur-md border-b border-border shadow-lg animate-fade-in overflow-hidden">
+            <nav className="flex flex-col py-5 px-4 space-y-2 w-full">
               {navLinks.map((link) => (
                 link.href.startsWith('/') ? (
                   <Link

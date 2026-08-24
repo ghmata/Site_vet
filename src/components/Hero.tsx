@@ -52,10 +52,10 @@ const Hero = () => {
             {/* Headline Principal Humanizada - Centralizada no mobile */}
             <div className="space-y-3 sm:space-y-4 w-full">
               <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold text-foreground leading-[1.18] tracking-tight text-center lg:text-left">
-                Cuidado veterinário especializado e plantão 24h para o seu melhor amigo.
+                Cuidado Médico Veterinário especializado e humanizado
               </h1>
               <p className="text-sm sm:text-lg md:text-xl text-muted-foreground leading-relaxed font-normal text-center lg:text-left">
-                Consultas, cirurgias, diagnóstico por imagem e especialidades médicas com atendimento humanizado e carinho que seu pet merece em <strong className="text-foreground font-bold tracking-wider">RIO CLARO</strong>.
+                Consultas, cirurgias, diagnóstico por imagem e especialidades médicas com atendimento responsável e humanizado que seu PET merece
               </p>
             </div>
 
@@ -115,19 +115,19 @@ const Hero = () => {
 
           </div>
 
-          {/* Coluna Visual: Foto do Dr. Léo Reduzida e 100% Centralizada no Mobile */}
-          <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center items-center w-full">
+          {/* Coluna Visual: Foto da Lilica - Proporção Equilibrada */}
+          <div className="lg:col-span-5 relative mt-6 lg:mt-0 flex justify-center lg:justify-end items-center w-full">
             
-            {/* Card Principal da Foto com tamanho contido no Mobile */}
-            <div className="relative w-full max-w-[220px] sm:max-w-[260px] md:max-w-xs lg:max-w-none mx-auto">
+            {/* Card Principal da Foto com proporção intermediária equilibrada */}
+            <div className="relative w-full max-w-[220px] sm:max-w-[260px] md:max-w-[290px] lg:max-w-[365px] xl:max-w-[385px] mx-auto lg:mx-0">
               
               {/* Moldura moderna com sombra fotográfica */}
-              <div className="relative rounded-[1.75rem] lg:rounded-[2rem] p-2 sm:p-2.5 bg-white shadow-xl shadow-slate-200/70 border border-slate-100">
-                <div className="relative aspect-[4/5] rounded-[1.35rem] lg:rounded-[1.6rem] overflow-hidden bg-slate-100">
+              <div className="relative rounded-[1.6rem] lg:rounded-[1.85rem] p-2 sm:p-2.5 bg-white shadow-xl shadow-slate-200/70 border border-slate-100">
+                <div className="relative aspect-[4/5] rounded-[1.25rem] lg:rounded-[1.5rem] overflow-hidden bg-slate-100">
                   <img 
-                    src="/images/foto-dr-leo.jpeg" 
-                    alt="Dr. Leonardo Fiorio em atendimento veterinário em RIO CLARO" 
-                    className="w-full h-full object-cover object-top"
+                    src="/images/foto-doguinho.png" 
+                    alt="Lilica • Cuidado com amor na Clínica Dr. Léo em RIO CLARO" 
+                    className="w-full h-full object-cover object-center"
                   />
                   
                   {/* Gradiente suave na base */}
@@ -135,32 +135,28 @@ const Hero = () => {
 
                   {/* Legenda embutida na foto */}
                   <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 text-white text-left">
-                    <p className="text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-emerald-300 flex items-center gap-1 mb-0.5">
-                      <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                      Médico Veterinário
-                    </p>
                     <h2 className="text-base sm:text-lg font-bold text-white leading-snug">
-                      Dr. Leonardo Fiorio
+                      Lilica
                     </h2>
                     <p className="text-[11px] sm:text-xs text-slate-200">
-                      Clínica Dr. Léo • <strong className="text-white font-medium">RIO CLARO - SP</strong>
+                      Cuidado & Saúde • <strong className="text-white font-medium">RIO CLARO - SP</strong>
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* Floating Badge: Pets Atendidos com Amor - Posição adaptada */}
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 sm:-left-5 bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-lg shadow-slate-300/50 border border-slate-100 flex items-center gap-2 sm:gap-3 z-20 text-left scale-90 sm:scale-100 origin-center sm:origin-bottom-left whitespace-nowrap">
+              <div className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 sm:-left-4 bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2 sm:p-2.5 shadow-lg shadow-slate-300/50 border border-slate-100 flex items-center gap-2 sm:gap-2.5 z-20 text-left scale-90 sm:scale-100 origin-center sm:origin-bottom-left whitespace-nowrap">
                 <div className="flex -space-x-2">
                   <img 
-                    src="/images/foto-doguinho.png" 
-                    alt="Pet Atendido" 
-                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-white shadow-2xs" 
+                    src="/images/foto-dr-leo.jpeg" 
+                    alt="Dr. Léo" 
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-2xs" 
                   />
                   <img 
                     src="/images/foto-gatinho.jpeg" 
                     alt="Pet Atendido" 
-                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-full object-cover border-2 border-white shadow-2xs" 
+                    className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border-2 border-white shadow-2xs" 
                   />
                 </div>
                 <div className="pr-1">
@@ -169,9 +165,9 @@ const Hero = () => {
                 </div>
               </div>
 
-              {/* Floating Badge: Plantão 24h no canto superior direito bem posicionado */}
-              <div className="absolute top-2 right-2 sm:-top-3 sm:-right-3 bg-red-600 text-white rounded-lg sm:rounded-xl px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-md flex items-center gap-1.5 text-[10px] sm:text-xs font-bold z-20">
-                <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-pulse" />
+              {/* Floating Badge: Plantão 24h no canto superior direito */}
+              <div className="absolute top-2 right-2 sm:-top-2.5 sm:-right-2.5 bg-red-600 text-white rounded-lg sm:rounded-xl px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-md flex items-center gap-1.5 text-[10px] sm:text-xs font-bold z-20">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 Plantão 24h
               </div>
 
